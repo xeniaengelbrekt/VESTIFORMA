@@ -1,4 +1,4 @@
-"""Portable, integrity-checked GazeMedia project archives (.gazemedia)."""
+"""Portable, integrity-checked VESTIFORMA project archives (.gazemedia)."""
 from __future__ import annotations
 import hashlib, io, json, zipfile
 from datetime import datetime, timezone
@@ -66,7 +66,7 @@ def read_project(payload: bytes) -> dict:
     try:
         zf = zipfile.ZipFile(io.BytesIO(payload), "r")
     except Exception as exc:
-        raise ValueError("Файл не является корректным архивом GazeMedia.") from exc
+        raise ValueError("Файл не является корректным архивом VESTIFORMA.") from exc
     with zf:
         infos = zf.infolist()
         names = [info.filename for info in infos]
@@ -95,7 +95,7 @@ def read_project(payload: bytes) -> dict:
         if not isinstance(manifest, dict):
             raise ValueError("Манифест проекта имеет неверный формат.")
         if manifest.get("format") != FORMAT or manifest.get("format_version") != FORMAT_VERSION:
-            raise ValueError("Формат проекта не поддерживается этой версией GazeMedia.")
+            raise ValueError("Формат проекта не поддерживается этой версией VESTIFORMA.")
         members = manifest.get("members", {})
         if not isinstance(members, dict):
             raise ValueError("Список файлов проекта имеет неверный формат.")

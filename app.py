@@ -1561,7 +1561,7 @@ def read_data_from_bytes(filename, raw):
         errors=[]
         for encoding in ('utf-8-sig','utf-8','cp1251'):
             try:
-                sample = raw[:8192].decode(encoding)
+                sample = raw[:8192].decode(encoding, errors="ignore")  # The sample may end mid-way through a multibyte UTF-8 character.
                 try:
                     delimiter = csv.Sniffer().sniff(sample, delimiters=",;\t|").delimiter
                 except csv.Error as exc:

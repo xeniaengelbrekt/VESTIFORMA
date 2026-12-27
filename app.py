@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageCho
 from project_io import build_project, read_project
 
 # -----------------------------------------------------------------------------
-# GazeMedia MVP — local creative prototype
+# VESTIFORMA 1.5.1 — local creative prototype
 # -----------------------------------------------------------------------------
 
 st.set_page_config(page_title="VESTIFORMA", page_icon="◉", layout="wide")

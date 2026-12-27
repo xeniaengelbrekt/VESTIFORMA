@@ -1,0 +1,14 @@
+GAZEMEDIA MVP 0.9 — Annotation integrity and data semantics
+
+FIXES
+- Prevent mixing annotations from different stimulus images: each session is bound to the uploaded image SHA-256. If the image changes while points exist, adding/importing points is blocked until the old annotations are cleared/exported.
+- Added restore/import of previous annotation sessions from JSON bundles and CSV, with image hash and dimension checks where metadata is available.
+- Added explicit confirmation before imported points are merged into the current session; out-of-bounds points are discarded.
+- Clarified timing fields: server_receive_interval_ms is server-side receipt interval, not exact participant response time. JSON includes a timing caveat.
+- CSV/JSON/PNG exports remain available.
+- Corrected event semantics: manual_click events are no longer classified as measured fixations. Fixation-driven effects are offered only when actual fixation events exist. Manual clicks remain available as point events for point-based layers and generic transformations.
+- Updated workspace version label.
+
+VALIDATION
+- Python AST parse / syntax validation passed.
+- Interactive Streamlit component could not be browser-tested in this build environment; use TEST_GUIDE_0.9.md on the target Windows machine.

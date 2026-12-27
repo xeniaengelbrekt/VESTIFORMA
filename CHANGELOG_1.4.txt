@@ -1,0 +1,9 @@
+GazeMedia MVP 1.4
+
+- Added a dedicated "Ручные области" composition layer.
+- Manual polygon/rectangle geometry is rendered directly from its saved vertices.
+- Added controls for fill opacity, outline opacity, line width and labels.
+- Manual region centroids remain geometric descriptors and are never treated as measured fixations.
+- Hardened .gazemedia archive validation: duplicate member names, unsafe paths and excessive total uncompressed size are rejected.
+- Added tests for polygon rendering, invalid geometry and archive validation.
+- Project round-trip test now explicitly covers preservation of manual polygon vertices.

@@ -1,0 +1,11 @@
+GAZEMEDIA MVP 1.0 — Region annotation hardening
+
+- Added point, rectangle and polygon annotation modes.
+- Region geometry is stored as one manual_region object, with original-image vertices, geometric centroid, bounding box and pixel area.
+- Polygon centroid now uses the shoelace centroid formula; degenerate contours are rejected.
+- CSV export serializes vertices as JSON strings; CSV import parses them back.
+- Import validates image SHA-256, dimensions when present, coordinate bounds and region geometry.
+- Exported PNG now renders region polygons instead of centroid dots.
+- Region-only annotations are not passed into point-based composition layers. Explicit manual clicks remain available as manual point events.
+- JSON schema: gazemedia.manual_annotations.v2.
+- Manual annotations are not measured fixations or saccades.

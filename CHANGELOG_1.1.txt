@@ -1,0 +1,8 @@
+GAZEMEDIA MVP 1.1 — Visual redesign
+
+- Replaced neon-blue player styling with the saliency-tool visual language: deep green-black surfaces, subtle technical grid, vivid digital-green accent, elegant serif display headings and monospaced interface labels.
+- Rebuilt header and workflow stepper with active/completed stage states.
+- Refined controls, panels, upload areas, metrics, tables, tabs, alerts and responsive spacing.
+- Made the restrained saliency palette the default while retaining alternate visualization palettes.
+- Updated workspace version labels to 1.1.
+- No changes to the underlying annotation schema or research-data semantics in this visual pass.

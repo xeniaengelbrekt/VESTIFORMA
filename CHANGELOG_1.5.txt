@@ -1,0 +1,8 @@
+GazeMedia MVP 1.5
+
+- Added the composition layer “События по AOI”.
+- Events are drawn at their actual recorded gaze coordinates and coloured by the categorical value in the selected AOI column.
+- Added marker radius, opacity and palette controls.
+- The layer respects animation progress and skips missing AOI labels or missing source rows.
+- No AOI boundaries are inferred from categorical labels; actual AOI geometry is required to draw boundaries.
+- Added unit and composition integration tests for AOI rendering.

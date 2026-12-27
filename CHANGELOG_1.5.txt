@@ -1,4 +1,4 @@
-GazeMedia MVP 1.5
+VESTIFORMA 1.5 (formerly GazeMedia)
 
 - Added the composition layer “События по AOI”.
 - Events are drawn at their actual recorded gaze coordinates and coloured by the categorical value in the selected AOI column.

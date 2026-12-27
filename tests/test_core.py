@@ -35,6 +35,17 @@ def test_read_csv_semicolon_and_cp1251():
     df=ns['read_data_from_bytes']('sample.csv',raw)
     assert list(df.columns)==['x','y','event'] and df.iloc[0]['event']=='fixation'
 
+
+def test_read_csv_utf8_sample_cut_on_multibyte_character():
+    # The first 8192 bytes end on the first byte of a Cyrillic character.
+    header = b'name;x;y\\n'
+    ascii_row_prefix = b'a' * (8191 - len(header) - len(b';0.1;0.2\\n')) + b';0.1;0.2\\n'
+    raw = header + ascii_row_prefix + 'Я;0.3;0.4\\n'.encode('utf-8')
+    assert raw[8191] >= 0xC0 and raw[8191] <= 0xF4
+    df = ns['read_data_from_bytes']('sample.csv', raw)
+    assert list(df.columns) == ['name', 'x', 'y']
+    assert len(df) == 2 and np.isclose(df.iloc[-1]['x'], 0.3)
+
 def test_read_csv_rejects_single_column_and_unsupported():
     try: ns['read_data_from_bytes']('bad.csv',b'one_column\nvalue\n')
     except ValueError: pass

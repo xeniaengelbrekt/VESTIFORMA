@@ -6,3 +6,6 @@ VESTIFORMA 1.5 (formerly GazeMedia)
 - The layer respects animation progress and skips missing AOI labels or missing source rows.
 - No AOI boundaries are inferred from categorical labels; actual AOI geometry is required to draw boundaries.
 - Added unit and composition integration tests for AOI rendering.
+
+- Fixed delimiter sniffing for UTF-8 CSV files when the sample cut ends inside a multibyte character.
+- Added regression coverage for the UTF-8 sample-boundary case.

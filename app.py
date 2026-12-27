@@ -25,7 +25,7 @@ from project_io import build_project, read_project
 # GazeMedia MVP — local creative prototype
 # -----------------------------------------------------------------------------
 
-st.set_page_config(page_title="GazeMedia", page_icon="◉", layout="wide")
+st.set_page_config(page_title="VESTIFORMA", page_icon="◉", layout="wide")
 
 PALETTE = [
     (183, 255, 74), (220, 245, 125), (139, 190, 85),
@@ -166,8 +166,8 @@ hr { border-color: var(--line) !important; }
 }
 </style>
 <div class="gm-shell">
-  <div class="gm-title">GAZEMEDIA <span>●</span></div>
-  <div class="gm-sub">EYE-TRACKING DATA / CREATIVE MEDIA LAB &nbsp;·&nbsp; WORKSPACE 1.3</div>
+  <div class="gm-title">VESTIFORMA <span>●</span></div>
+  <div class="gm-sub">MULTIMODAL CREATIVE STUDIO &nbsp;·&nbsp; DATA ART WORKSPACE 1.5</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1874,9 +1874,9 @@ with st.expander("PROJECT FILE / Сохранить или открыть про
         st.session_state.get("gm_data_name", "data.csv"),
     )
     st.download_button("↓ СОХРАНИТЬ ПРОЕКТ .GAZEMEDIA", data=project_bytes,
-                       file_name="GazeMedia_project.gazemedia", mime="application/zip",
+                       file_name="VESTIFORMA_project.gazemedia", mime="application/zip",
                        use_container_width=True, key="gm_project_download")
-    project_upload = st.file_uploader("Открыть проект GazeMedia", type=["gazemedia", "zip"],
+    project_upload = st.file_uploader("Открыть проект VESTIFORMA", type=["gazemedia", "zip"],
                                       key="gm_project_upload")
     if project_upload is not None:
         if st.button("ОТКРЫТЬ ВЫБРАННЫЙ ПРОЕКТ", type="primary", key="gm_project_restore"):
@@ -2746,4 +2746,4 @@ else:
         st.write(f"X: `{xcol}` · Y: `{ycol}` · Время: `{time_col or 'не выбрано'}` · Участник: `{participant_col or 'не выбран'}`")
         st.dataframe(data.head(30),use_container_width=True)
 
-st.markdown("<div class='gm-small' style='text-align:center;padding:22px'>GAZEMEDIA · SEE THE DATA DIFFERENTLY · WORKSPACE 1.3</div>",unsafe_allow_html=True)
+st.markdown("<div class='gm-small' style='text-align:center;padding:22px'>VESTIFORMA · DATA BECOMES FORM · WORKSPACE 1.5</div>",unsafe_allow_html=True)

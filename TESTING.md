@@ -1,4 +1,4 @@
-# GazeMedia automated checks
+# VESTIFORMA automated checks
 
 ## Core tests
 
